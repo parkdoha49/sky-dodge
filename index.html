@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080b1b">
+  <title>SKY DODGE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>ARCADE / 01</span>
+      <span class="brand-line"></span>
+      <span>NEON SURVIVAL</span>
+    </header>
+
+    <section class="game-frame" id="game-frame" aria-label="SKY DODGE 게임">
+      <canvas id="game" width="900" height="600" aria-label="전투 영역에서 탄막을 피하는 게임"></canvas>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-stat"><span>SURVIVAL</span><strong id="time-value">00:00</strong></div>
+        <div class="hud-stat hud-score"><span>SCORE</span><strong id="score-value">00000</strong></div>
+        <div class="hud-stat"><span>STAGE</span><strong id="stage-value">01</strong></div>
+        <button class="icon-button" id="mute-button" aria-label="음소거">♪</button>
+        <button class="icon-button" id="pause-button" aria-label="일시정지">Ⅱ</button>
+      </div>
+
+      <div class="boss-hud" id="boss-hud" hidden>
+        <div class="boss-heading"><strong id="boss-name">ASTRAL WARDEN</strong><span id="boss-phase">PHASE 1</span></div>
+        <div class="boss-meter"><span id="boss-fill"></span></div>
+      </div>
+
+      <div class="battle-hud" id="battle-hud" hidden>
+        <div class="battle-meter"><strong>HP</strong><div class="hp-meter"><span id="hp-fill"></span></div><strong id="hp-value">5 / 5</strong></div>
+        <div class="battle-meter"><strong>SHIELD</strong><div class="shield-meter"><span id="shield-fill"></span></div><strong id="shield-value">3 / 3</strong></div>
+        <div class="special"><strong id="special-label">SPECIAL</strong><div class="special-meter"><span id="special-fill"></span></div></div>
+      </div>
+
+      <div class="boss-warning" id="boss-warning" hidden>
+        <span>WARNING</span>
+        <strong id="boss-warning-name">NOVA BURST</strong>
+        <em>HOSTILE SIGNAL DETECTED</em>
+      </div>
+
+      <section class="screen start-screen" id="start-screen">
+        <div class="eyebrow"><span></span> SKY DODGE / NEON BATTLE</div>
+        <h1>SKY <b>DODGE</b></h1>
+        <p class="subtitle">탄막을 피하고, 보스 네트워크를 격파하세요.</p>
+        <div class="start-meta">
+          <span>BEST SCORE <strong id="start-best">00000</strong></span>
+          <span class="meta-divider"></span>
+          <span>BEST TIME <strong id="start-time">00:00</strong></span>
+        </div>
+        <button class="primary-button" id="start-button"><span>게임 시작</span><b>→</b></button>
+        <div class="control-hint">
+          <span><kbd>WASD</kbd> 이동</span>
+          <span><kbd>SHIFT</kbd> 대시</span>
+          <span><kbd>C</kbd> 일반 레이저</span>
+          <span><kbd>V</kbd> 차지 공격</span>
+          <span><kbd>SPACE / X</kbd> 특수 공격</span>
+        </div>
+      </section>
+
+      <section class="screen message-screen" id="pause-screen" hidden>
+        <div class="eyebrow"><span></span> BATTLE PAUSED</div>
+        <h2>잠시 <b>정지</b></h2>
+        <p class="subtitle">숨을 고르고 다시 도전하세요.</p>
+        <button class="primary-button" id="resume-button"><span>계속하기</span><b>→</b></button>
+        <button class="text-button" id="pause-restart-button">처음부터 다시</button>
+      </section>
+
+      <section class="screen message-screen" id="gameover-screen" hidden>
+        <div class="eyebrow"><span></span> <b id="end-eyebrow">BATTLE ENDED</b></div>
+        <h2 id="end-title">다시 <b>도전할 시간</b></h2>
+        <p class="subtitle" id="gameover-caption">탄막의 흐름을 읽고 다시 도전해 보세요.</p>
+        <div class="result-row">
+          <span>생존 시간 <strong id="final-time">00:00</strong></span>
+          <span>점수 <strong id="final-score">00000</strong></span>
+        </div>
+        <p class="new-record" id="new-record" hidden>✦ NEW BEST RECORD ✦</p>
+        <button class="primary-button" id="retry-button"><span>다시 도전</span><b>→</b></button>
+        <button class="text-button" id="home-button">메인 화면</button>
+      </section>
+    </section>
+
+    <footer class="footer"><span>NEON FLIGHT.</span><span>DODGE · DASH · BREAK THROUGH</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
